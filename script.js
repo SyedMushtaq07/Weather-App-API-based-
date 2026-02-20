@@ -284,4 +284,5 @@ window.addEventListener("load", () => {
       () => {} // silently fail on denied
     );
   }
+
 });
