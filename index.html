@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prometheus — Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">⟁ Prometheus</div>
+      <p class="tagline">Real-time weather, beautifully presented</p>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-section">
+      <div class="search-box">
+        <i class="fa fa-search search-icon"></i>
+        <input type="text" id="cityInput" placeholder="Search any city..." autocomplete="off"/>
+        <button id="searchBtn" title="Search">
+          <i class="fa fa-arrow-right"></i>
+        </button>
+        <button id="geoBtn" title="Use my location">
+          <i class="fa fa-location-crosshairs"></i>
+        </button>
+      </div>
+      <div id="errorMsg" class="error-msg hidden"></div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <span>Fetching weather...</span>
+    </div>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="main-content hidden">
+
+      <!-- Current Weather Card -->
+      <section class="current-card">
+        <div class="current-top">
+          <div class="location-info">
+            <h2 id="cityName">—</h2>
+            <p id="countryDate">—</p>
+          </div>
+          <div class="weather-icon-wrap">
+            <img id="weatherIcon" src="" alt="weather icon"/>
+          </div>
+        </div>
+
+        <div class="temp-row">
+          <span id="temperature" class="temp-value">—</span>
+          <div class="temp-unit-toggle">
+            <button class="unit-btn active" id="btnC" onclick="switchUnit('C')">°C</button>
+            <button class="unit-btn" id="btnF" onclick="switchUnit('F')">°F</button>
+          </div>
+        </div>
+
+        <p id="description" class="weather-desc">—</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <i class="fa fa-droplet"></i>
+            <span id="humidity">—</span>
+            <label>Humidity</label>
+          </div>
+          <div class="stat-card">
+            <i class="fa fa-wind"></i>
+            <span id="windSpeed">—</span>
+            <label>Wind</label>
+          </div>
+          <div class="stat-card">
+            <i class="fa fa-gauge-high"></i>
+            <span id="pressure">—</span>
+            <label>Pressure</label>
+          </div>
+          <div class="stat-card">
+            <i class="fa fa-eye"></i>
+            <span id="visibility">—</span>
+            <label>Visibility</label>
+          </div>
+          <div class="stat-card">
+            <i class="fa fa-temperature-arrow-up"></i>
+            <span id="feelsLike">—</span>
+            <label>Feels Like</label>
+          </div>
+          <div class="stat-card">
+            <i class="fa fa-cloud"></i>
+            <span id="clouds">—</span>
+            <label>Cloud Cover</label>
+          </div>
+        </div>
+
+        <div class="sun-row">
+          <div class="sun-item">
+            <i class="fa fa-sun"></i>
+            <span id="sunrise">—</span>
+            <label>Sunrise</label>
+          </div>
+          <div class="sun-divider"></div>
+          <div class="sun-item">
+            <i class="fa fa-moon"></i>
+            <span id="sunset">—</span>
+            <label>Sunset</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Day Forecast -->
+      <section class="forecast-section">
+        <h3 class="section-title">5-Day Forecast</h3>
+        <div id="forecastGrid" class="forecast-grid"></div>
+      </section>
+
+    </main>
+
+    <!-- API Key Notice -->
+    <!--<div class="api-notice" id="apiNotice">
+      <div class="notice-icon">🔑</div>
+      <div class="notice-text">
+        <strong>Set up your free API Key</strong>
+        <p>Open <code>script.js</code> and replace <code>YOUR_API_KEY_HERE</code> with your key from 
+        <a href="https://openweathermap.org/api" target="_blank">openweathermap.org</a> — it's free!</p>
+      </div>
+      <button onclick="document.getElementById('apiNotice').classList.add('hidden')">✕</button>
+    </div>-->
+
+    <footer class="footer">Powered by OpenWeather API &nbsp;·&nbsp; Built with ⟁ Zephyr</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
